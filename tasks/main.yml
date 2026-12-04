@@ -1,0 +1,11 @@
+---
+# tasks file for demo2
+- name: task2
+  yum:
+   name: httpd
+   state: present
+- name: craete a web file
+  copy:
+   src: index.html
+   dest: /var/www/html/index.html
+  notify: Restart service 
